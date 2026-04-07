@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA BRUTALE — Architecture Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --raw:    #0B0B0B;
+  --off:    #F4F0E8;
+  --mid:    #7A7570;
+  --border: #242424;
+  --accent: #C41230;
+  --warm:   #C9B89A;
+  --ghost:  rgba(244,240,232,0.04);
+  --fnt-d:  'Barlow Condensed', sans-serif;
+  --fnt-m:  'DM Mono', monospace;
+  --fnt-b:  'Lora', Georgia, serif;
+  --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h:  68px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font:inherit}
+address{font-style:normal}
+
+body {
+  background: var(--raw);
+  color: var(--off);
+  font-family: var(--fnt-b);
+  font-size: clamp(0.9rem,1.1vw,1rem);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cur{position:fixed;width:38px;height:38px;border:1px solid rgba(244,240,232,0.35);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),border-color .35s,background .35s;mix-blend-mode:difference}
+#curDot{position:fixed;width:5px;height:5px;background:var(--off);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);mix-blend-mode:difference}
+#cur.hov{width:72px;height:72px;border-color:var(--accent);background:rgba(196,18,48,0.07)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;border-bottom:1px solid var(--border);background:rgba(11,11,11,0.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav-in{max-width:1440px;margin:0 auto;height:100%;padding:0 clamp(1.2rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.wordmark{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.wm-badge{font-family:var(--fnt-d);font-weight:900;font-size:1.35rem;background:var(--accent);color:#fff;padding:.14em .32em;line-height:1;letter-spacing:.02em}
+.wm-text{font-family:var(--fnt-d);font-weight:700;font-size:.6rem;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;color:var(--mid)}
+.nav-links{display:flex;align-items:center;gap:clamp(1.5rem,3vw,3rem)}
+.nav-link{font-family:var(--fnt-m);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);transition:color .2s;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s var(--ease)}
+.nav-link:hover{color:var(--off)}
+.nav-link:hover::after{width:100%}
+.nav-cta{font-family:var(--fnt-m);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--raw);background:var(--off);padding:.55em 1.1em;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--accent);color:#fff}
+.burger{display:none;flex-direction:column;gap:6px}
+.burger span{display:block;width:22px;height:1px;background:var(--off);transition:transform .3s,opacity .3s}
+
+/* HERO */
+.hero{min-height:100svh;padding-top:var(--nav-h);position:relative;overflow:hidden;display:flex;flex-direction:column}
+
+/* TICKER */
+.ticker-wrap{border-bottom:1px solid var(--border);padding:.6rem 0;overflow:hidden;white-space:nowrap}
+.ticker{display:inline-flex;animation:tick 30s linear infinite;font-family:var(--fnt-m);font-size:.6rem;letter-spacing:.2em;color:var(--mid)}
+.ticker span{margin:0 2rem}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERO CONTENT */
+.hero-content{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:2rem;padding:clamp(2.5rem,7vw,6rem) clamp(1.2rem,4vw,3rem) clamp(2.5rem,5vw,5rem);max-width:1440px;margin:0 auto;width:100%;position:relative}
+.hero-idx{font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.15em;align-self:start;padding-top:.3em;grid-column:1;grid-row:1}
+.hero-hl{grid-column:1;grid-row:2;font-family:var(--fnt-d);font-size:clamp(4.2rem,12.5vw,15rem);font-weight:900;letter-spacing:-0.02em;line-height:.88;text-transform:uppercase;align-self:end;max-width:14ch}
+.hl-line{display:block;opacity:0;transform:translateY(48px);animation:riseUp .85s var(--ease) forwards}
+.hl-line:nth-child(1){animation-delay:0ms}
+.hl-line:nth-child(2){padding-left:clamp(1rem,6vw,6rem);animation-delay:90ms}
+.hl-line:nth-child(3){color:var(--accent);animation-delay:180ms}
+@keyframes riseUp{to{opacity:1;transform:none}}
+
+.hero-sub{grid-column:1;grid-row:3;max-width:360px;display:flex;flex-direction:column;gap:1.5rem}
+.hero-sub p{font-size:.88rem;color:var(--mid);line-height:1.65}
+
+.hero-stats{grid-column:2;grid-row:2 / 4;display:flex;flex-direction:column;gap:2rem;justify-content:flex-end;border-left:1px solid var(--border);padding-left:3rem;align-self:end}
+.stat-num{display:block;font-family:var(--fnt-d);font-weight:800;font-size:clamp(2.2rem,3.5vw,3rem);line-height:1;letter-spacing:-0.02em}
+.stat-lbl{font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.1em;text-transform:uppercase}
+
+/* HERO IMAGE PANEL */
+.hero-img-panel{position:absolute;right:0;top:calc(var(--nav-h) + 2rem);width:clamp(200px,25vw,420px);height:65%;border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.hero-img-inner{flex:1;background:linear-gradient(160deg,#181818,#101010);position:relative;display:flex;align-items:center;justify-content:center}
+.hero-img-inner::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,11,.6) 0%,transparent 60%)}
+.hero-img-tag{font-family:var(--fnt-m);font-size:.55rem;color:var(--mid);letter-spacing:.1em;writing-mode:vertical-lr;position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+/* Simulated concrete texture pattern */
+.hero-img-texture{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.012) 2px,rgba(255,255,255,.012) 3px),repeating-linear-gradient(90deg,transparent,transparent 6px,rgba(255,255,255,.008) 6px,rgba(255,255,255,.008) 7px)}
+.hero-img-caption{font-family:var(--fnt-m);font-size:.55rem;color:var(--mid);letter-spacing:.08em;padding:.6rem 1rem;border-top:1px solid var(--border);text-align:right}
+.hero-cross{position:absolute;top:1rem;left:1rem;width:20px;height:20px}
+.hero-cross::before,.hero-cross::after{content:'';position:absolute;background:rgba(244,240,232,.12)}
+.hero-cross::before{width:1px;height:100%;left:50%;transform:translateX(-50%)}
+.hero-cross::after{width:100%;height:1px;top:50%;transform:translateY(-50%)}
+
+/* SCROLL HINT */
+.scroll-hint{position:absolute;bottom:2rem;left:clamp(1.2rem,4vw,3rem);display:flex;align-items:center;gap:1rem;font-family:var(--fnt-m);font-size:.58rem;letter-spacing:.2em;color:var(--mid)}
+.scroll-line{width:56px;height:1px;background:var(--border);overflow:hidden;position:relative}
+.scroll-line::after{content:'';position:absolute;inset:0;background:var(--mid);animation:scrl 2s var(--ease) infinite}
+@keyframes scrl{0%{transform:translateX(-100%)}50%{transform:translateX(0)}100%{transform:translateX(100%)} }
+
+/* MARQUEE */
+.mq-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:.65rem 0}
+.mq-track{display:inline-flex;gap:0;white-space:nowrap;animation:mq 32s linear infinite;font-family:var(--fnt-d);font-weight:600;font-size:clamp(.72rem,1.5vw,.9rem);letter-spacing:.06em;text-transform:uppercase}
+.mq-track span{padding:0 1.5rem}
+.mq-dot{color:var(--accent);padding:0 .5rem!important}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION SHELLS */
+section{padding:clamp(5rem,9vw,9rem) clamp(1.2rem,4vw,3rem)}
+.sec-max{max-width:1440px;margin:0 auto}
+.sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(2.5rem,5vw,5rem);padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.sec-label{font-family:var(--fnt-m);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
+.sec-arrow{font-family:var(--fnt-m);font-size:.68rem;letter-spacing:.1em;color:var(--mid);transition:color .2s}
+.sec-arrow:hover{color:var(--off)}
+
+/* WORK GRID */
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;background:var(--border)}
+.card{background:var(--raw);overflow:hidden;position:relative}
+.card:nth-child(1){grid-column:1/8;grid-row:1}
+.card:nth-child(2){grid-column:8/13;grid-row:1}
+.card:nth-child(3){grid-column:1/5;grid-row:2}
+.card:nth-child(4){grid-column:5/13;grid-row:2}
+.card:nth-child(5){grid-column:1/7;grid-row:3}
+.card:nth-child(6){grid-column:7/13;grid-row:3}
+
+.card-img{position:relative;overflow:hidden}
+.card:nth-child(1) .card-img,.card:nth-child(4) .card-img{aspect-ratio:16/9}
+.card-img{aspect-ratio:4/3}
+.card-bg{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+/* concrete BG variants */
+.card:nth-child(1) .card-bg{background:linear-gradient(145deg,#1c1a18,#111)}
+.card:nth-child(2) .card-bg{background:linear-gradient(145deg,#171515,#0e0e0e)}
+.card:nth-child(3) .card-bg{background:linear-gradient(145deg,#191a18,#111)}
+.card:nth-child(4) .card-bg{background:linear-gradient(145deg,#151416,#0c0c0c)}
+.card:nth-child(5) .card-bg{background:linear-gradient(145deg,#1a1a17,#0f0f0f)}
+.card:nth-child(6) .card-bg{background:linear-gradient(145deg,#181618,#101010)}
+.card-bg-texture{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.008) 3px,rgba(255,255,255,.008) 4px),repeating-linear-gradient(90deg,transparent,transparent 8px,rgba(255,255,255,.005) 8px,rgba(255,255,255,.005) 9px)}
+.card-num{font-family:var(--fnt-d);font-size:clamp(3rem,8vw,7rem);font-weight:800;color:rgba(255,255,255,.035);line-height:1;position:relative;z-index:1}
+.card-ov{position:absolute;inset:0;background:rgba(196,18,48,.88);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.card:hover .card-ov{opacity:1}
+.card-ov-txt{font-family:var(--fnt-m);font-size:.65rem;letter-spacing:.18em;color:#fff;text-transform:uppercase}
+.card-meta{padding:1.2rem 1.4rem 1.5rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+.card-type{font-family:var(--fnt-m);font-size:.58rem;color:var(--mid);letter-spacing:.12em;text-transform:uppercase}
+.award-badge{font-family:var(--fnt-m);font-size:.55rem;color:var(--accent);background:rgba(196,18,48,.1);border:1px solid rgba(196,18,48,.25);padding:.12em .45em}
+.card-title{font-family:var(--fnt-d);font-weight:700;font-size:clamp(1rem,2.2vw,1.7rem);letter-spacing:-0.01em;line-height:1.05;margin-bottom:.5rem}
+.card-info{display:flex;gap:1rem;font-family:var(--fnt-m);font-size:.6rem;color:var(--mid)}
+
+/* MANIFESTO */
+.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,8vw,8rem);padding:clamp(5rem,9vw,9rem) clamp(1.2rem,4vw,3rem);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:100%}
+.manifesto-label{font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.18em;text-transform:uppercase;margin-bottom:2.5rem}
+.manifesto-q{font-family:var(--fnt-d);font-weight:700;font-size:clamp(1.7rem,3.8vw,3.2rem);line-height:1.06;letter-spacing:-0.01em}
+.manifesto-q p{margin-bottom:.9em}
+.manifesto-q p:last-child{margin-bottom:2rem}
+.m-aside{padding-top:2rem}
+.m-rule{width:40px;height:2px;background:var(--accent);margin-bottom:2rem}
+.m-principles{display:flex;flex-direction:column;gap:0}
+.m-p{font-size:.85rem;color:var(--mid);display:flex;gap:1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.45}
+.m-p:last-child{border-bottom:none}
+.m-p-num{font-family:var(--fnt-m);font-size:.6rem;color:rgba(244,240,232,.25);flex-shrink:0}
+
+/* SERVICES */
+.services-sec{border-bottom:1px solid var(--border);padding:clamp(5rem,9vw,9rem) clamp(1.2rem,4vw,3rem);max-width:100%}
+.svc-grid{max-width:1440px;margin:0 auto}
+.svc-item{display:grid;grid-template-columns:3.5rem 1fr auto;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s}
+.svc-item:hover{background:var(--ghost)}
+.svc-item:first-child{border-top:1px solid var(--border)}
+.svc-n{font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.08em}
+.svc-title{font-family:var(--fnt-d);font-weight:700;font-size:clamp(1.15rem,2.3vw,1.75rem);letter-spacing:-0.01em;line-height:1.1;margin-bottom:.35rem}
+.svc-desc{font-size:.82rem;color:var(--mid);max-width:500px;line-height:1.5}
+.svc-arr{font-size:1.3rem;color:var(--mid);transition:color .25s,transform .35s var(--ease)}
+.svc-item:hover .svc-arr{color:var(--accent);transform:translateX(6px)}
+
+/* AWARDS BAND */
+.awards-band{background:var(--off);color:var(--raw);padding:clamp(2.5rem,5vw,4rem) clamp(1.2rem,4vw,3rem);overflow:hidden}
+.awards-band-inner{max-width:1440px;margin:0 auto}
+.awards-label{font-family:var(--fnt-m);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.45);margin-bottom:1.5rem}
+.awards-track{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.award-pill{font-family:var(--fnt-m);font-size:.65rem;letter-spacing:.08em;border:1px solid rgba(11,11,11,.2);padding:.5em 1em;white-space:nowrap}
+.award-star{color:var(--accent);margin-right:.4rem}
+
+/* CTA BAND */
+.cta-band{background:var(--off);color:var(--raw);padding:clamp(4rem,8vw,8rem) clamp(1.2rem,4vw,3rem)}
+.cta-band-inner{max-width:1440px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.cta-sub{font-family:var(--fnt-m);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;opacity:.5;margin-bottom:.75rem}
+.cta-hl{font-family:var(--fnt-d);font-weight:900;font-size:clamp(2.5rem,7vw,7rem);letter-spacing:-0.02em;line-height:.95}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;font-family:var(--fnt-m);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.85em 1.7em;transition:all .2s;white-space:nowrap;cursor:pointer}
+.btn-ghost{border:1px solid rgba(244,240,232,.2);color:var(--off)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-outline{border:1px solid var(--off);color:var(--off)}
+.btn-outline:hover{background:var(--off);color:var(--raw)}
+.btn-solid{background:var(--raw);color:var(--off);border:1px solid var(--raw)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-solid-inv{background:var(--off);color:var(--raw)}
+.btn-solid-inv:hover{background:var(--accent);color:#fff}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:clamp(3rem,6vw,6rem) clamp(1.2rem,4vw,3rem) 2rem}
+.ft-grid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.ft-logo{font-family:var(--fnt-d);font-weight:900;font-size:clamp(2.2rem,4vw,3.8rem);letter-spacing:-0.02em;line-height:.88;margin-bottom:1rem}
+.ft-tag{font-size:.82rem;color:var(--mid);font-style:italic}
+.ft-label{font-family:var(--fnt-m);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:1rem;display:block}
+.ft-col ul{display:flex;flex-direction:column;gap:.5rem}
+.ft-col a{font-size:.82rem;color:rgba(244,240,232,.5);transition:color .2s}
+.ft-col a:hover{color:var(--off)}
+.ft-col address{font-size:.78rem;line-height:1.7;color:rgba(244,240,232,.5)}
+.ft-bot{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.08em;flex-wrap:wrap;gap:.5rem}
+.ft-bot-accent{color:var(--accent)}
+
+/* OVERLAY PANEL (project detail sim) */
+.panel-overlay{position:fixed;inset:0;z-index:2000;background:var(--raw);transform:translateX(100%);transition:transform .55s var(--ease);overflow-y:auto}
+.panel-overlay.open{transform:translateX(0)}
+.panel-close{position:fixed;top:1.5rem;right:1.5rem;z-index:2001;font-family:var(--fnt-m);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);border:1px solid var(--border);padding:.5em .9em;transition:color .2s,border-color .2s;cursor:pointer}
+.panel-close:hover{color:var(--off);border-color:var(--off)}
+.panel-inner{max-width:1200px;margin:0 auto;padding:6rem clamp(1.2rem,4vw,3rem) 6rem}
+.panel-eyebrow{font-family:var(--fnt-m);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mid);margin-bottom:2rem;display:flex;gap:1.5rem}
+.panel-title{font-family:var(--fnt-d);font-weight:900;font-size:clamp(3rem,9vw,9rem);letter-spacing:-0.02em;line-height:.88;margin-bottom:3rem}
+.panel-info-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:4rem}
+.panel-info-cell{background:var(--raw);padding:1.25rem 1.5rem}
+.panel-info-lbl{font-family:var(--fnt-m);font-size:.55rem;color:var(--mid);letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:.35rem}
+.panel-info-val{font-family:var(--fnt-d);font-weight:600;font-size:.92rem}
+.panel-hero{height:clamp(280px,45vw,600px);background:linear-gradient(155deg,#1a1a18,#0e0e0e);display:flex;align-items:center;justify-content:center;margin-bottom:4rem;position:relative;overflow:hidden}
+.panel-hero-label{font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.12em}
+.panel-hero-texture{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.007) 2px,rgba(255,255,255,.007) 3px),repeating-linear-gradient(90deg,transparent,transparent 7px,rgba(255,255,255,.005) 7px,rgba(255,255,255,.005) 8px)}
+.panel-two-col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:3rem}
+.panel-concept{font-family:var(--fnt-d);font-weight:700;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.12;border-left:2px solid var(--accent);padding-left:1.5rem;letter-spacing:-0.01em}
+.panel-desc{font-size:.9rem;line-height:1.75;color:rgba(244,240,232,.7)}
+.panel-label{font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem;display:block}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:900px){
+  .work-grid{grid-template-columns:repeat(6,1fr)}
+  .card:nth-child(1){grid-column:1/7;grid-row:1}
+  .card:nth-child(2){grid-column:1/4;grid-row:2}
+  .card:nth-child(3){grid-column:4/7;grid-row:2}
+  .card:nth-child(4){grid-column:1/7;grid-row:3}
+  .card:nth-child(5){grid-column:1/4;grid-row:4}
+  .card:nth-child(6){grid-column:4/7;grid-row:4}
+  .manifesto{grid-template-columns:1fr}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .hero-stats{display:none}
+  .panel-two-col{grid-template-columns:1fr}
+  .panel-info-row{grid-template-columns:1fr 1fr}
+  .hero-img-panel{display:none}
+}
+@media(max-width:640px){
+  .burger{display:flex}
+  .nav-links{display:none}
+  body{cursor:auto}
+  #cur,#curDot{display:none}
+  .cta-band-inner{flex-direction:column;align-items:flex-start}
+  .ft-grid{grid-template-columns:1fr}
+  .svc-item{grid-template-columns:2.5rem 1fr}
+  .svc-arr{display:none}
+}
+
+/* LOAD ANIMATION */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+
+/* Stagger */
+.reveal-1{transition-delay:0ms}
+.reveal-2{transition-delay:80ms}
+.reveal-3{transition-delay:160ms}
+.reveal-4{transition-delay:240ms}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="curDot"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="#" class="wordmark">
+      <span class="wm-badge">FB</span>
+      <span class="wm-text">FORMA<br>BRUTALE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#work" class="nav-link">Work</a></li>
+      <li><a href="#studio" class="nav-link">Studio</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#contact" class="nav-cta">Engage ↗</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>FORMA BRUTALE</span><span>·</span><span>JAKARTA</span><span>·</span><span>BALI</span><span>·</span>
+      <span>ARCHITECTURE OF RADICAL HONESTY</span><span>·</span><span>EST. 2011</span><span>·</span>
+      <span>FORMA BRUTALE</span><span>·</span><span>JAKARTA</span><span>·</span><span>BALI</span><span>·</span>
+      <span>ARCHITECTURE OF RADICAL HONESTY</span><span>·</span><span>EST. 2011</span><span>·</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-idx">[ 001 ]</div>
+
+    <h1 class="hero-hl">
+      <span class="hl-line">WE BUILD</span>
+      <span class="hl-line">WHAT CANNOT</span>
+      <span class="hl-line">BE HIDDEN.</span>
+    </h1>
+
+    <div class="hero-sub">
+      <p>Architecture that does not flinch. Structures that carry their loads in plain sight. Materials that age with integrity.</p>
+      <a href="#work" class="btn btn-ghost">View All Work →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">84+</span>
+        <span class="stat-lbl">Projects</span>
+      </div>
+      <div>
+        <span class="stat-num">14</span>
+        <span class="stat-lbl">Years</span>
+      </div>
+      <div>
+        <span class="stat-num">9</span>
+        <span class="stat-lbl">Countries</span>
+      </div>
+      <div>
+        <span class="stat-num">23</span>
+        <span class="stat-lbl">Awards</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero image panel -->
+  <div class="hero-img-panel">
+    <div class="hero-img-inner">
+      <div class="hero-img-texture"></div>
+      <div class="hero-cross"></div>
+      <span class="hero-img-tag">RUMAH BETON SELATAN · 2023</span>
+    </div>
+    <div class="hero-img-caption">Featured: Rumah Beton Selatan · 480 m²</div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-bar">
+  <div class="mq-track">
+    <span>Residential</span><span class="mq-dot">●</span>
+    <span>Cultural</span><span class="mq-dot">●</span>
+    <span>Commercial</span><span class="mq-dot">●</span>
+    <span>Hospitality</span><span class="mq-dot">●</span>
+    <span>Public Infrastructure</span><span class="mq-dot">●</span>
+    <span>Adaptive Reuse</span><span class="mq-dot">●</span>
+    <span>Interior</span><span class="mq-dot">●</span>
+    <span>Masterplan</span><span class="mq-dot">●</span>
+    <span>Residential</span><span class="mq-dot">●</span>
+    <span>Cultural</span><span class="mq-dot">●</span>
+    <span>Commercial</span><span class="mq-dot">●</span>
+    <span>Hospitality</span><span class="mq-dot">●</span>
+    <span>Public Infrastructure</span><span class="mq-dot">●</span>
+    <span>Adaptive Reuse</span><span class="mq-dot">●</span>
+    <span>Interior</span><span class="mq-dot">●</span>
+    <span>Masterplan</span><span class="mq-dot">●</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work" style="padding-top:0;padding-bottom:0">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(3rem,6vw,6rem) clamp(1.2rem,4vw,3rem) 2rem">
+    <div class="sec-hdr">
+      <span class="sec-label">[ 002 ]  Selected Work</span>
+      <a href="#work" class="sec-arrow">All Projects →</a>
+    </div>
+  </div>
+
+  <div class="work-grid reveal reveal-1">
+    <!-- Card 1 -->
+    <div class="card" onclick="openPanel(0)">
+      <div class="card-img">
+        <div class="card-bg"><div class="card-bg-texture"></div><span class="card-num">01</span></div>
+        <div class="card-ov"><span class="card-ov-txt">View Project ↗</span></div>
+      </div>
+      <div class="card-meta">
+        <div class="card-top"><span class="card-type">Residential</span><span class="award-badge">★ Award</span></div>
+        <h2 class="card-title">Rumah Beton Selatan</h2>
+        <div class="card-info"><span>Jakarta</span><span>2023</span><span>480 m²</span></div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="card" onclick="openPanel(1)">
+      <div class="card-img">
+        <div class="card-bg"><div class="card-bg-texture"></div><span class="card-num">02</span></div>
+        <div class="card-ov"><span class="card-ov-txt">View Project ↗</span></div>
+      </div>
+      <div class="card-meta">
+        <div class="card-top"><span class="card-type">Cultural</span><span class="award-badge">★ Award</span></div>
+        <h2 class="card-title">Galeri Ruang Kosong</h2>
+        <div class="card-info"><span>Jakarta</span><span>2022</span><span>1,200 m²</span></div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="card" onclick="openPanel(2)">
+      <div class="card-img">
+        <div class="card-bg"><div class="card-bg-texture"></div><span class="card-num">03</span></div>
+        <div class="card-ov"><span class="card-ov-txt">View Project ↗</span></div>
+      </div>
+      <div class="card-meta">
+        <div class="card-top"><span class="card-type">Commercial</span></div>
+        <h2 class="card-title">Menara Pakubuwono</h2>
+        <div class="card-info"><span>Jakarta</span><span>2023</span><span>12,400 m²</span></div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="card" onclick="openPanel(3)">
+      <div class="card-img">
+        <div class="card-bg"><div class="card-bg-texture"></div><span class="card-num">04</span></div>
+        <div class="card-ov"><span class="card-ov-txt">View Project ↗</span></div>
+      </div>
+      <div class="card-meta">
+        <div class="card-top"><span class="card-type">Public Infrastructure</span></div>
+        <h2 class="card-title">Pustaka Kolektif BSD</h2>
+        <div class="card-info"><span>Tangerang</span><span>2024</span><span>3,800 m²</span></div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="card" onclick="openPanel(4)">
+      <div class="card-img">
+        <div class="card-bg"><div class="card-bg-texture"></div><span class="card-num">05</span></div>
+        <div class="card-ov"><span class="card-ov-txt">View Project ↗</span></div>
+      </div>
+      <div class="card-meta">
+        <div class="card-top"><span class="card-type">Hospitality</span><span class="award-badge">★ Award</span></div>
+        <h2 class="card-title">Villa Ubud Keliwon</h2>
+        <div class="card-info"><span>Bali</span><span>2022</span><span>2,100 m²</span></div>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="card" onclick="openPanel(5)">
+      <div class="card-img">
+        <div class="card-bg"><div class="card-bg-texture"></div><span class="card-num">06</span></div>
+        <div class="card-ov"><span class="card-ov-txt">View Project ↗</span></div>
+      </div>
+      <div class="card-meta">
+        <div class="card-top"><span class="card-type">Adaptive Reuse</span><span class="award-badge">★ Award</span></div>
+        <h2 class="card-title">Kantor Kolektif Menteng</h2>
+        <div class="card-info"><span>Jakarta</span><span>2021</span><span>870 m²</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="studio" class="manifesto reveal">
+  <div>
+    <div class="manifesto-label">[ 003 ]  Manifesto</div>
+    <blockquote class="manifesto-q">
+      <p>Architecture should not apologise<br>for being made of matter.</p>
+      <p>We build in concrete because concrete<br>does not lie about its weight.</p>
+      <p>We leave structure exposed<br>because beauty lives in load.</p>
+    </blockquote>
+    <a href="#contact" class="btn btn-outline">Our Philosophy →</a>
+  </div>
+  <div class="m-aside">
+    <div class="m-rule"></div>
+    <ul class="m-principles">
+      <li class="m-p reveal reveal-1"><span class="m-p-num">01 —</span> Material honesty above ornament</li>
+      <li class="m-p reveal reveal-2"><span class="m-p-num">02 —</span> Structure as the primary aesthetic gesture</li>
+      <li class="m-p reveal reveal-3"><span class="m-p-num">03 —</span> Context, not compromise</li>
+      <li class="m-p reveal reveal-4"><span class="m-p-num">04 —</span> Permanence is an ethical obligation</li>
+      <li class="m-p reveal reveal-1"><span class="m-p-num">05 —</span> Every project is also a civic act</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-sec">
+  <div class="sec-max">
+    <div class="sec-hdr">
+      <span class="sec-label">[ 004 ]  What We Do</span>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-item reveal reveal-1">
+        <span class="svc-n">01</span>
+        <div><h3 class="svc-title">Architectural Design</h3><p class="svc-desc">From concept through construction administration. Every phase, one team, total accountability.</p></div>
+        <span class="svc-arr">→</span>
+      </div>
+      <div class="svc-item reveal reveal-2">
+        <span class="svc-n">02</span>
+        <div><h3 class="svc-title">Structural Collaboration</h3><p class="svc-desc">We integrate structural logic into the design gesture — not as a constraint but as the source of form.</p></div>
+        <span class="svc-arr">→</span>
+      </div>
+      <div class="svc-item reveal reveal-3">
+        <span class="svc-n">03</span>
+        <div><h3 class="svc-title">Adaptive Reuse</h3><p class="svc-desc">Existing buildings carry embodied carbon, history, and character. We design with what already exists.</p></div>
+        <span class="svc-arr">→</span>
+      </div>
+      <div class="svc-item reveal reveal-4">
+        <span class="svc-n">04</span>
+        <div><h3 class="svc-title">Interior &amp; Material</h3><p class="svc-desc">The same language, taken to its finest scale. No decorative layer added. No finish that contradicts structure.</p></div>
+        <span class="svc-arr">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<div class="awards-band reveal">
+  <div class="awards-band-inner">
+    <div class="awards-label">Recognition &amp; Awards</div>
+    <div class="awards-track">
+      <span class="award-pill"><span class="award-star">★</span>IAI Award 2024 — Residential</span>
+      <span class="award-pill"><span class="award-star">★</span>IAI Award 2023 — Cultural</span>
+      <span class="award-pill"><span class="award-star">★</span>Dezeen Award Longlist 2023</span>
+      <span class="award-pill"><span class="award-star">★</span>IAI Award 2022 — Adaptive Reuse</span>
+      <span class="award-pill"><span class="award-star">★</span>AR House Awards — Shortlisted 2024</span>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<section id="contact" class="cta-band">
+  <div class="cta-band-inner">
+    <div>
+      <div class="cta-sub">Start a Project</div>
+      <h2 class="cta-hl">Have a site.<br>We have<br>the answer.</h2>
+    </div>
+    <a href="#" class="btn btn-solid" onclick="openContact();return false">Begin Conversation →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-logo">FORMA<br>BRUTALE</div>
+      <p class="ft-tag">Architecture of radical honesty.</p>
+    </div>
+    <div class="ft-col">
+      <span class="ft-label">Navigate</span>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <span class="ft-label">Typology</span>
+      <ul>
+        <li><a href="#">Residential</a></li>
+        <li><a href="#">Cultural</a></li>
+        <li><a href="#">Commercial</a></li>
+        <li><a href="#">Public</a></li>
+        <li><a href="#">Hospitality</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <span class="ft-label">Contact</span>
+      <address>
+        Jl. Kemang Raya No. 18<br>
+        Jakarta Selatan 12730<br>
+        Indonesia<br><br>
+        <a href="mailto:studio@formabrutale.com">studio@formabrutale.com</a><br>
+        <a href="tel:+622122345678">+62 21 2234 5678</a>
+      </address>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2025 FORMA BRUTALE. All rights reserved.</span>
+    <span>Est. 2011 · <span class="ft-bot-accent">Jakarta</span></span>
+  </div>
+</footer>
+
+<!-- PROJECT DETAIL PANEL -->
+<div class="panel-overlay" id="panel">
+  <button class="panel-close" onclick="closePanel()">[ CLOSE × ]</button>
+  <div class="panel-inner" id="panelContent"></div>
+</div>
+
+<script>
+const projects = [
+  {
+    title: 'Rumah Beton Selatan',
+    type: 'Residential', year: 2023, area: '480 m²', location: 'Pondok Indah, South Jakarta', status: 'Completed', client: 'Private Client',
+    concept: 'The design asks: what is the minimum gesture needed to create shelter? Two parallel concrete walls, 18m long, 4.5m tall. Between them: life.',
+    desc: 'A single-family residence carved into a sloped site in South Jakarta. Exposed board-formed concrete walls respond to the topography; deep overhangs control solar gain without mechanical shading systems.',
+    awards: ['IAI Award 2024 — Residential Category', 'Shortlisted: AR House Awards 2024'],
+  },
+  {
+    title: 'Galeri Ruang Kosong',
+    type: 'Cultural', year: 2022, area: '1,200 m²', location: 'Kemang, South Jakarta', status: 'Completed', client: 'Yayasan Seni Kontemporer',
+    concept: 'Empty space is the subject. The building does not compete with art — it holds it. Concrete walls are shadow and surface simultaneously.',
+    desc: 'A contemporary art gallery in Kemang. The program demanded maximum wall area with minimum column interruption. A 24m clear-span steel truss is hidden within the roof slab, invisible but essential.',
+    awards: ['IAI Award 2023 — Cultural Category'],
+  },
+  {
+    title: 'Menara Pakubuwono',
+    type: 'Commercial', year: 2023, area: '12,400 m²', location: 'Pakubuwono, South Jakarta', status: 'Completed', client: 'PT Cipta Graha Nusantara',
+    concept: 'In a city of glazed curtain walls, honesty is radical. We expose every column, every beam, every shear wall. The building does not hide its body.',
+    desc: 'A 22-storey mixed-use tower. The structural grid is exposed on all four elevations as a bold concrete megaframe — the building\'s skeleton becomes its façade.',
+    awards: [],
+  },
+  {
+    title: 'Pustaka Kolektif BSD',
+    type: 'Public Infrastructure', year: 2024, area: '3,800 m²', location: 'BSD City, Tangerang', status: 'In Progress', client: 'Pemkot Tangerang Selatan',
+    concept: 'The library is not a building. It is a clearing in the city where knowledge accumulates. The atrium is the forest floor.',
+    desc: 'A civic library and community centre for BSD City\'s new urban district. Organised around a central atrium — a compressed void — where all circulation converges.',
+    awards: [],
+  },
+  {
+    title: 'Villa Ubud Keliwon',
+    type: 'Hospitality', year: 2022, area: '2,100 m²', location: 'Ubud, Bali', status: 'Completed', client: 'Private Developer',
+    concept: 'The land writes the architecture. Each terrace line becomes a floor datum. Concrete holds the ground; the roof is borrowed from the sky.',
+    desc: 'A boutique resort of seven pavilions carved into a Bali rice-terrace landscape. Concrete platforms anchor each pavilion; traditional alang-alang thatching provides the canopy.',
+    awards: ['Dezeen Award Longlist 2023 — Hospitality'],
+  },
+  {
+    title: 'Kantor Kolektif Menteng',
+    type: 'Adaptive Reuse', year: 2021, area: '870 m²', location: 'Menteng, Central Jakarta', status: 'Completed', client: 'Kolektif Space Indonesia',
+    concept: 'Old and new do not argue. They calibrate. The original walls are the ancestors; concrete is the present speaking back.',
+    desc: 'Adaptive reuse of a 1960s Dutch colonial villa into a co-working campus. The existing masonry shell is preserved; new concrete insertions mark the contemporary layer — never camouflaged, always legible.',
+    awards: ['IAI Award 2022 — Adaptive Reuse'],
+  },
+];
+
+function openPanel(i) {
+  const p = projects[i];
+  const awards = p.awards.length ? `<div style="margin-top:2.5rem"><span class="panel-label">Recognition</span>${p.awards.map(a=>`<div style="font-size:.85rem;color:var(--mid);padding:.5rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--accent);margin-right:.4rem">★</span>${a}</div>`).join('')}</div>` : '';
+  document.getElementById('panelContent').innerHTML = `
+    <div class="panel-eyebrow"><span>${p.type}</span><span>·</span><span>${p.year}</span><span>·</span><span>${p.status}</span></div>
+    <h2 class="panel-title">${p.title}</h2>
+    <div class="panel-info-row">
+      <div class="panel-info-cell"><span class="panel-info-lbl">Location</span><span class="panel-info-val">${p.location}</span></div>
+      <div class="panel-info-cell"><span class="panel-info-lbl">Area</span><span class="panel-info-val">${p.area}</span></div>
+      <div class="panel-info-cell"><span class="panel-info-lbl">Status</span><span class="panel-info-val">${p.status}</span></div>
+      <div class="panel-info-cell"><span class="panel-info-lbl">Client</span><span class="panel-info-val">${p.client}</span></div>
+    </div>
+    <div class="panel-hero" style="background:linear-gradient(${155+i*12}deg,#${['1c1a18','171515','191a18','151416','1a1a17','181618'][i]},#0d0d0d)">
+      <div class="panel-hero-texture"></div>
+      <span class="panel-hero-label" style="font-family:var(--fnt-m);font-size:.6rem;color:var(--mid);letter-spacing:.12em">${p.title.toUpperCase()} — PROJECT IMAGERY</span>
+    </div>
+    <div class="panel-two-col">
+      <div><span class="panel-label">Concept</span><blockquote class="panel-concept">${p.concept}</blockquote></div>
+      <div><span class="panel-label">Description</span><p class="panel-desc">${p.desc}</p>${awards}</div>
+    </div>
+  `;
+  document.getElementById('panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closePanel(); });
+
+// Custom cursor
+const cur = document.getElementById('cur');
+const curDot = document.getElementById('curDot');
+if (window.innerWidth > 640) {
+  let mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function anim(){curDot.style.left=mx+'px';curDot.style.top=my+'px';cx+=(mx-cx)*.12;cy+=(my-cy)*.12;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(anim)})();
+  document.querySelectorAll('a,button,.card,.svc-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('hov'));
+  });
+}
+
+// IntersectionObserver for reveals
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+},{threshold:0.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Mobile menu placeholder
+document.getElementById('burger').addEventListener('click',()=>{
+  alert('Mobile menu — implement with FB mobile nav component');
+});
+
+// Contact
+function openContact(){
+  const el = document.getElementById('contact');
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
